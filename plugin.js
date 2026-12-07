@@ -766,29 +766,39 @@ export async function track(event) {
     return { ok: true };
   }
 
+  /* v0.2.4 «LOS DOS AL TIEMPO»: Trakt y SIMKL iban EN SERIE — si Trakt
+   * tardaba, SIMKL esperaba detrás y el track pasado del reloj de Kino
+   * (TIMEOUT en el Monitor). Ahora los dos envíos corren a la vez; cada
+   * uno guarda su propio estado y el track responde cuando ambos
+   * intentos terminen, pagando el MÁXIMO y no la SUMA. */
+  const envios = [];
   if (clientIdTrakt() && kino.storage.get("traktRefreshToken")) {
-    try {
-      await enTrakt(payload);
-      guardarEstado("trakt", "ok");
-      kino.log("trakt: historial actualizado ✓");
-    } catch (e) {
-      const porque = String((e && (e.status || e.code || e.message)) || "").slice(0, 60);
-      guardarEstado("trakt", "error " + porque);
-      kino.log("trakt falló:", porque);
-    }
+    envios.push((async () => {
+      try {
+        await enTrakt(payload);
+        guardarEstado("trakt", "ok");
+        kino.log("trakt: historial actualizado ✓");
+      } catch (e) {
+        const porque = String((e && (e.status || e.code || e.message)) || "").slice(0, 60);
+        guardarEstado("trakt", "error " + porque);
+        kino.log("trakt falló:", porque);
+      }
+    })());
   }
-
   if (clientIdSimkl() && kino.storage.get("simklRefreshToken")) {
-    try {
-      await enSimkl(payload);
-      guardarEstado("simkl", "ok");
-      kino.log("simkl: historial actualizado ✓");
-    } catch (e) {
-      const porque = String((e && (e.status || e.code || e.message)) || "").slice(0, 60);
-      guardarEstado("simkl", "error " + porque);
-      kino.log("simkl falló:", porque);
-    }
+    envios.push((async () => {
+      try {
+        await enSimkl(payload);
+        guardarEstado("simkl", "ok");
+        kino.log("simkl: historial actualizado ✓");
+      } catch (e) {
+        const porque = String((e && (e.status || e.code || e.message)) || "").slice(0, 60);
+        guardarEstado("simkl", "error " + porque);
+        kino.log("simkl falló:", porque);
+      }
+    })());
   }
+  if (envios.length) await Promise.all(envios);
 
   return { ok: true };
 }

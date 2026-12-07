@@ -2,7 +2,7 @@
   "id": "flixtrack",
   "name": "FlixTrack — Trakt y SIMKL",
   "author": "Susejing",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "apiVersion": 14,
   "entry": "plugin.js",
   "icon": "icon.png",
