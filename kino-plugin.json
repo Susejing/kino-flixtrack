@@ -2,7 +2,7 @@
   "id": "flixtrack",
   "name": "FlixTrack — Trakt y SIMKL",
   "author": "Susejing",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "apiVersion": 14,
   "entry": "plugin.js",
   "icon": "icon.png",
@@ -68,5 +68,9 @@
       "label": "Conectar SIMKL",
       "type": "action"
     }
-  ]
+  ],
+  "signature": {
+    "authorKey": "be399eb52081ebfee672d8dc768ee2ddb3c141a0fd55f8238c8c2290add57e7a",
+    "value": "706250d5f7d0fdfbeed8a7ce2d211f4c52f289cafb60ec1934ab6b6aa13dd293399ded2bd89e6f4870128476c7e183813fefce5880d796bbcb89d5a653152e05"
+  }
 }

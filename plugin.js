@@ -1,4 +1,3 @@
-// FlixTrack — registra películas y series en Trakt y SIMKL desde Kino · github.com/Susejing/kino-flixtrack
 // Copyright (C) 2026 Susejing
 //
 // This program is free software: you can redistribute it and/or modify
